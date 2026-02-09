@@ -1,0 +1,6 @@
+README.md
+pyproject.toml
+src/todo_cli.egg-info/PKG-INFO
+src/todo_cli.egg-info/SOURCES.txt
+src/todo_cli.egg-info/dependency_links.txt
+src/todo_cli.egg-info/top_level.txt

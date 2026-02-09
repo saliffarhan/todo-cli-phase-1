@@ -1,0 +1,123 @@
+Metadata-Version: 2.4
+Name: todo-cli
+Version: 0.1.0
+Summary: A simple console-based TODO application
+Author-email: Developer <developer@example.com>
+Requires-Python: >=3.13
+Description-Content-Type: text/markdown
+
+# Console TODO Application
+
+A simple command-line TODO application that allows users to manage tasks in memory. The application provides basic functionality to add, view, update, delete, and mark tasks as complete/incomplete.
+
+## Features
+
+- Add tasks with title and description
+- View all tasks with status indicators
+- Mark tasks as complete/incomplete
+- Update task details
+- Delete tasks by ID
+- Simple command-line interface
+
+## Prerequisites
+
+- Python 3.13 or higher
+- UV package manager
+
+## Setup
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd todo-cli
+   ```
+
+2. Create a virtual environment using UV:
+   ```bash
+   uv venv
+   ```
+
+3. Activate the virtual environment:
+   ```bash
+   # On Windows
+   .venv\Scripts\activate
+   
+   # On macOS/Linux
+   source .venv/bin/activate
+   ```
+
+4. Install dependencies:
+   ```bash
+   uv pip install -e .
+   ```
+
+## Usage
+
+1. Navigate to the source directory:
+   ```bash
+   cd src
+   ```
+
+2. Run the application:
+   ```bash
+   python main.py
+   ```
+
+3. Use the following commands:
+   - `add` - Add a new task
+   - `list` - View all tasks with their status
+   - `update <id>` - Update task details by ID
+   - `delete <id>` - Delete a task by ID
+   - `mark <id>` - Toggle task completion status by ID
+   - `help` - Show available commands
+   - `exit` or `quit` - Exit the application
+
+## Example Usage
+
+```
+> add
+Title: Buy groceries
+Description: Milk, eggs, bread
+Task added with ID: 1
+
+> add
+Title: Walk the dog
+Description: Take Max to the park
+Task added with ID: 2
+
+> list
+[ ] 1. Buy groceries
+      Milk, eggs, bread
+[ ] 2. Walk the dog
+      Take Max to the park
+
+> mark 1
+Task 1 marked as complete
+
+> list
+[x] 1. Buy groceries
+      Milk, eggs, bread
+[ ] 2. Walk the dog
+      Take Max to the park
+
+> update 2
+Updating task 2: Walk the dog
+New title (current: 'Walk the dog'): Walk the dog in the morning
+New description (current: 'Take Max to the park'): Take Max to the park before breakfast
+Task updated successfully
+
+> delete 2
+Task 2 deleted successfully
+
+> exit
+Goodbye!
+```
+
+## Architecture
+
+The application consists of two main modules:
+
+- `todo.py`: Contains the Task dataclass and functions for task management
+- `main.py`: Implements the command loop interface for user interaction
+
+Tasks are stored in memory only and will be lost when the application exits.
